@@ -1,0 +1,37 @@
+shared:
+  method: FlatLand
+  split: disjoint
+  participation_fraction: 1.0
+  optimizer: adam
+  hidden_dimension: 128
+  classifier: tan
+  loss: CELoss
+  weight_decay: 1.0e-6
+  local_l2: 0.0
+  recommended_seeds: [42, 43, 44, 45, 46]
+  standard_deviation: sample
+  rescale: 0
+  learnable_k_cli: 1
+  curvature_parameter_trainable: true
+  curvature_parameterization: "k_runtime = sigmoid(exp(k_parameter) - 0.5) + bc"
+  evaluation_epoch: final_local_epoch
+
+configurations:
+  Cora_10: {rounds: 100, local_epochs: 1, lr: 0.002, bc: 0.3}
+  Cora_20: {rounds: 250, local_epochs: 1, lr: 0.002, bc: 0.3}
+  CiteSeer_10: {rounds: 50, local_epochs: 1, lr: 0.001, bc: 0.3}
+  CiteSeer_20: {rounds: 100, local_epochs: 1, lr: 0.001, bc: 0.3}
+  ogbn-arxiv_10: {rounds: 300, local_epochs: 3, lr: 0.01, bc: 0.7}
+  ogbn-arxiv_20: {rounds: 400, local_epochs: 2, lr: 0.01, bc: 0.7}
+  Photo_10: {rounds: 350, local_epochs: 3, lr: 0.001, bc: 0.7}
+  Photo_20: {rounds: 400, local_epochs: 3, lr: 0.001, bc: 0.7}
+
+archived_final_epoch_results:
+  Cora_10: {mean: 0.804206, sample_std: 0.006660, trials: 5}
+  Cora_20: {mean: 0.811680, sample_std: 0.001369, trials: 5}
+  CiteSeer_10: {mean: 0.739027, sample_std: 0.002329, trials: 5}
+  CiteSeer_20: {mean: 0.722353, sample_std: 0.005840, trials: 4}
+  ogbn-arxiv_10: {mean: 0.675145, trials: 1}
+  ogbn-arxiv_20: {mean: 0.676423, sample_std: 0.000460, trials: 5}
+  Photo_10: {mean: 0.923853, sample_std: 0.002253, trials: 5}
+  Photo_20: {mean: 0.901141, sample_std: 0.003123, trials: 4}
